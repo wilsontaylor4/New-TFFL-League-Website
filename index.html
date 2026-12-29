@@ -219,6 +219,7 @@
         }
 
         .mobile-label { display: none; }
+        .mobile-owners-link { display: none; }
 /* Cards & Section Titles */
         .card {
             background-color: var(--bg-surface);
@@ -406,6 +407,18 @@
         }
 
         @media screen and (max-width: 768px) {
+            .mobile-owners-link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 1 1 0;
+                min-width: 0;
+                text-align: center;
+                font-size: 0.72rem;
+                padding: 0.48rem 0.15rem;
+                white-space: nowrap;
+            }
+
             .desktop-label { display: none; }
             .mobile-label { display: inline; }
             .nav-ribbon {
@@ -563,6 +576,7 @@
                 <a href="taylor.html" role="menuitem">Taylor Wilson</a>
                 <a href="zach.html" role="menuitem">Zach Loya</a>
             </div>
+        <a href="ownerprofiles.html" class="mobile-owners-link"><span class="desktop-label">Owner Profiles</span><span class="mobile-label">Owners</span></a>
         </div>
 <a href="https://venmo.com/wilsontaylor4" target="_blank" rel="noopener noreferrer" class="nav-dues"><span class="desktop-label">Pay Dues</span><span class="mobile-label">Dues</span></a>
     </nav>
