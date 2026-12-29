@@ -4,281 +4,326 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TFFL Wiki - League History</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            --bg-canvas: #0b1120;
+            --bg-surface: #111827;
+            --bg-surface-2: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-hairline: rgba(148, 163, 184, 0.18);
+            --turf-green: #22c55e;
+            --broadcast-gold: #eab308;
+            --def-accent: #2563eb;
+            --con-accent: #dc2626;
+            --pre-accent: #16a34a;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-            color: #1f2937;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
         }
+
+        .mobile-note { display: none; }
+
         .header {
-            background-color: #1a4314;
-            color: white;
-            padding: 1.5rem 0;
-            min-height: 180px;
-            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.28), transparent 62%),
+                linear-gradient(135deg, #090e1a 0%, #0f172a 55%, #052e16 100%);
+            color: #ffffff;
+            padding: 1.5rem 1rem;
+            min-height: 176px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             position: relative;
+            border-bottom: 1px solid var(--border-hairline);
+            overflow: hidden;
         }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--turf-green), var(--broadcast-gold), var(--turf-green), transparent);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 3rem;
+        }
+
         .header .container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 0;
-        }
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 2rem;
-        }
-        .card {
-            background-color: white;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 2rem;
-            margin-bottom: 2rem;
-        }
-        h1, h2, h3 {
-            font-weight: 700;
-        }
-        .table-container {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            margin-top: 1rem;
-        }
-        th, td {
-            padding: 0.75rem;
-            border-bottom: 1px solid #e5e7eb;
-        }
-        th {
-            background-color: #2d6f22;
-            color: white;
-            font-weight: 600;
-        }
-        .logo {
-            max-height: 150px;
-            max-width: 150px;
-            margin: 0;
-            border-radius: 0.5rem;
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .sleeper-logo {
-            max-height: 150px;
-            max-width: 150px;
-            margin: 0;
-            border-radius: 0.5rem;
-            position: absolute;
-            right: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .nav-ribbon {
-            background-color: #1f2937;
-            display: flex;
             justify-content: center;
-            padding: 0.5rem 0;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .nav-ribbon a {
-            color: white;
-            font-weight: 600;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: background-color 0.2s;
-        }
-        .nav-ribbon a:hover {
-            background-color: #4b5563;
+            padding: 0 9rem;
+            text-align: center;
+            position: relative;
         }
 
-        /* Dropdown specific styles */
-        .dropdown {
-            position: relative;
-            display: flex;
-            align-items: center;
+        .header h1 {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.05;
         }
+
+        .logo, .sleeper-logo {
+            max-height: 124px;
+            max-width: 124px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.65);
+        }
+
+        .logo { left: 0; }
+        .sleeper-logo { right: 0; }
+
+        .nav-ribbon {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(11, 17, 32, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-hairline);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.55rem 1rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-ribbon a, .dropdown-trigger {
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            padding: 0.5rem 0.95rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.18s ease, color 0.18s ease;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-ribbon a:hover, .dropdown-trigger:hover {
+            background-color: rgba(34, 197, 94, 0.16);
+            color: #ffffff;
+        }
+
+        .dropdown { position: relative; display: inline-flex; align-items: center; }
 
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: #1f2937;
-            min-width: 200px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            z-index: 1;
-            border-radius: 0.5rem;
-            padding: 0.5rem 0;
-            top: 100%;
+            background-color: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            min-width: 220px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+            z-index: 50;
+            border-radius: 0.75rem;
+            padding: 0.45rem;
+            top: calc(100% + 0.35rem);
             left: 50%;
             transform: translateX(-50%);
         }
 
         .dropdown-content a {
-            color: white;
-            padding: 12px 16px;
+            color: #e2e8f0;
+            padding: 0.55rem 0.85rem;
             text-decoration: none;
             display: block;
             text-align: left;
-            border-radius: 0;
+            border-radius: 0.45rem;
+            font-size: 0.85rem;
+            font-weight: 500;
         }
 
         .dropdown-content a:hover {
-            background-color: #4b5563;
+            background-color: rgba(34, 197, 94, 0.18);
+            color: #ffffff;
         }
 
-        .dropdown:hover .dropdown-content {
-            display: block;
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content,
+        .dropdown.open .dropdown-content { display: block; }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 1rem;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
         }
-        
-        .show-on-portrait {
-            display: none;
+
+        h1, h2, h3 {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
         }
-        .mobile-note {
-            display: none;
+
+        .section-heading {
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
         }
-        
-        /* Media query for screens smaller than 768px */
+
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 0.35rem;
+        }
+
+        th, td {
+            padding: 0.65rem 0.55rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+            font-size: 0.85rem;
+        }
+
+        th {
+            background-color: var(--bg-surface-2);
+            color: #e2e8f0;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        tbody tr:hover { background-color: rgba(255, 255, 255, 0.035); }
+
         @media screen and (max-width: 768px) {
-            /* Hide pay dues link on mobile */
-            .nav-ribbon a[href="https://venmo.com/wilsontaylor4"] {
-                display: none;
+            .mobile-note {
+                display: block;
+                background-color: #020617;
+                color: #fde047;
+                border-bottom: 1px solid var(--border-hairline);
+                text-align: center;
+                font-size: 0.75rem;
+                padding: 0.45rem 0.65rem;
+                font-weight: 600;
             }
-            
-            /* Adjust header for mobile */
-            .header {
-                flex-direction: column;
-                padding: 0.5rem 0;
-            }
-            .header h1 {
-                font-size: 1.5rem;
-            }
-            .header p {
-                margin-top: 0.25rem;
-                margin-bottom: 0;
-            }
-            .logo, .sleeper-logo {
+            .container { padding: 0.85rem; }
+            .card { padding: 1rem; margin-bottom: 1.15rem; }
+            .nav-ribbon a[href="https://venmo.com/wilsontaylor4"] { display: none; }
+            .header { padding: 1rem 0.75rem; min-height: auto; }
+            .header .container { padding: 0; }
+            .header h1 { font-size: 1.5rem; }
+            .logo {
                 position: static;
                 transform: none;
-                max-height: 100px;
-                max-width: 100px;
-                margin: 0.25rem 0;
+                max-height: 76px;
+                max-width: 76px;
+                margin-bottom: 0.45rem;
             }
-    
-            /* Adjust nav ribbon for mobile */
+            .sleeper-logo { display: none; }
             .nav-ribbon {
-                display: flex;
-                flex-wrap: wrap;
                 justify-content: space-around;
-                padding: 0.5rem 0;
-                gap: 0.5rem;
+                padding: 0.45rem 0.35rem;
+                gap: 0.35rem;
             }
             .nav-ribbon a {
                 flex-grow: 1;
                 text-align: center;
                 font-size: 0.75rem;
-                padding: 0.5rem 0.25rem;
+                padding: 0.45rem 0.3rem;
             }
-            .dropdown {
-                display: none;
-            }
-            .show-on-portrait {
-                display: block;
-            }
-        }
-        /* Media query for portrait mode (and small screens) */
-        @media screen and (orientation: portrait) and (max-width: 768px) {
-            /* Show the mobile note */
-            .mobile-note {
-                display: block;
-                text-align: center;
-                font-size: 0.8rem;
-                color: #4b5563;
-                margin-top: 1rem;
-            }
-            /* Hide the Sleeper logo */
-            .sleeper-logo {
-                display: none;
-            }
-            /* Hide the regular dropdown */
-            .dropdown {
-              display: none;
-            }
-            /* Show the simplified link */
-            .show-on-portrait {
-              display: block;
-            }
+            .dropdown { display: none; }
         }
     </style>
 </head>
-<body class="bg-gray-100">
+<body>
     <div class="mobile-note">For best viewing and full details, rotate phone to landscape orientation.</div>
-
-    <header class="header bg-gray-800">
-        <div class="container flex flex-col items-center">
+    <header class="header">
+        <div class="container">
             <img src="TFFL Logo.jpg" alt="TFFL League Logo" class="logo">
             <h1 class="text-4xl font-bold">The TFFL Wiki</h1>
-            <p class="mt-2 text-gray-300">Your one-stop source for everything TFFL!</p>
+            <p class="mt-1.5 text-sm text-slate-300">Your one-stop source for everything TFFL!</p>
             <img src="Sleeper Logo.png" alt="Sleeper App Logo" class="sleeper-logo">
         </div>
     </header>
-
-    <nav class="nav-ribbon">
+    <nav class="nav-ribbon" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="history.html">League History</a>
-        <a href="https://www.fantasygenius.io/nfl/93f32ebf-dbfb-4598-b2e3-8c281defb753">Fantasy Genius</a>
-        <div class="dropdown">
-            <a href="ownerprofiles.html">Owner Profiles</a>
-            <div class="dropdown-content">
-                <a href="bill.html">Bill & Kathy Kuhl</a>
-                <a href="izzy.html">Israel Flores</a>
-                <a href="jake.html">Jake Wolfer</a>
-                <a href="jason.html">Jason Zamora</a>
-                <a href="jose.html">Jose Granados</a>
-                <a href="mitch.html">Mitch Sennewald</a>
-                <a href="riley.html">Riley Kuhl</a>
-                <a href="ron.html">Ron Wilson</a>
-                <a href="stephen.html">Stephen Zamora</a>
-                <a href="taryn.html">Taryn & Josh Sanchez</a>
-                <a href="taylor.html">Taylor Wilson</a>
-                <a href="zach.html">Zach Loya</a>
+        <a href="https://www.fantasygenius.io/nfl/93f32ebf-dbfb-4598-b2e3-8c281defb753" target="_blank" rel="noopener noreferrer">Fantasy Genius</a>
+        <div class="dropdown" id="ownerDropdown">
+            <button type="button" class="dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                Owner Profiles <span aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-content" role="menu">
+                <a href="ownerprofiles.html" role="menuitem">All Owner Profiles</a>
+                <a href="bill.html" role="menuitem">Bill &amp; Kathy Kuhl</a>
+                <a href="izzy.html" role="menuitem">Israel Flores</a>
+                <a href="jake.html" role="menuitem">Jake Wolfer</a>
+                <a href="jason.html" role="menuitem">Jason Zamora</a>
+                <a href="jose.html" role="menuitem">Jose Granados</a>
+                <a href="mitch.html" role="menuitem">Mitch Sennewald</a>
+                <a href="riley.html" role="menuitem">Riley Kuhl</a>
+                <a href="ron.html" role="menuitem">Ron Wilson</a>
+                <a href="stephen.html" role="menuitem">Stephen Zamora</a>
+                <a href="taryn.html" role="menuitem">Taryn &amp; Josh Sanchez</a>
+                <a href="taylor.html" role="menuitem">Taylor Wilson</a>
+                <a href="zach.html" role="menuitem">Zach Loya</a>
             </div>
         </div>
-        <a href="ownerprofiles.html" class="show-on-portrait">Owner Profiles</a>
-        <a href="https://venmo.com/wilsontaylor4">Pay Dues</a>
+        <a href="https://venmo.com/wilsontaylor4" target="_blank" rel="noopener noreferrer">Pay Dues</a>
     </nav>
-
     <main class="container">
-        
         <section id="history" class="card">
-            <h2 class="text-2xl font-bold mb-4 border-b pb-2">League History (2013-Present)</h2>
-            <p class="text-gray-700">The TFFL has been a vibrant and evolving fantasy football league since its inception in 2013, with competitors spanning four different states (California, Oregon, Washington, and Colorado) and even two different continents for a short period of time (Bill & Kathy Kuhl participating from Singapore), showcasing the league's incredible geographical reach. Starting with just eight teams, it expanded to 10 in 2014 and reached its current competitive format of 12 teams in 2015. Over the years, the league has continuously adapted its rules to stay fun and competitive, moving from a 2-QB format to a single QB, introducing PPR scoring, adding IDPs, and implementing keepers, with the most recent evolution being the removal of kickers in 2024. The move from ESPN to the Sleeper app in 2019 marked a new era, on brand with the league’s quest to stay ahead of the curve. The league's history is a rich tapestry of camaraderie, fierce rivalries, and unique traditions—from poster board drafts and party-sized burritos to contentious trades and historic father-son matchups—all defining a legacy built by its dedicated owners.</p>
-            <p class="mt-4 text-gray-700"><strong>2013</strong><br>The inaugural season of the TFFL began with just eight teams. The core of today's league was established then with five inaugural members who are still active: Stephen Zamora, Ron Wilson, Taylor Wilson, Riley Kuhl, and Bill Kuhl. Nate Honnes, Eric Talmich, and Kary Dodson also competed in this first season, with Eric and Kary only competing for that inaugural year. 6 of the 8 members all worked together at the North Santa Ana Home Depot! The very first draft was a foundational moment, with all eight owners gathered around a dining room table, using a poster board and Sharpies to write down their picks. The league's format was unique, allowing for 2 QBs on each roster. The camaraderie was fueled by a SuperMex party-sized wet carnitas burrito, which was finished by the end of the night. Stephen Zamora's Team Zbaggs won the first championship with an 8-5 record. Despite Stephen's championship, Ron Wilson's Somewhere Over Dwayne Bowe had the best regular season record at 11-2, but ultimately finished second in the playoffs. </p>
-            <p class="mt-4 text-gray-700"><strong>2014</strong><br>The league expanded to 10 teams in 2014 (two divisions of five teams) and upgraded its draft experience from a simple poster board to a more legit draft board with player stickers. This year saw the departure of inaugural members Eric Talmich and Kary Dodson, while new competitors Mitch Sennewald, Jason Zamora, Israel Flores, Peter Flores, and Richard Diaz joined the league. Inaugural owner Bill Kuhl also did not compete this season as his family settled overseas. With the expansion, the roster settings changed to one QB, much to the dismay of Stephen Zamora, who hasn't let that go since. This season saw Richard Diaz's Team Diaz win the championship with a 10-3 record, but it was not without controversy. Richard showed up late to the draft, and a friend drafted the core of his team before he even arrived, creating unrest in the league. The season was also plagued with chaos involving unfair trades where playoff teams loaded up on talent for very little return, similar to the frequent "Collusion!" storylines of the FX show "The League." Despite the chaos, Israel Flores's team, It's Tank, had a strong showing, finishing 3rd with an 8-5 record.</p>
-            <p class="mt-4 text-gray-700"><strong>2015</strong><br>The league expanded again in 2015, reaching its current competitive format of 12 teams (two divisions of six teams). In this year, Taryn Wilson was introduced to the league as the first solo female owner. Learning from the chaos of the previous season, the league created a much more strict system of rules for trades and introduced PPR (Points Per Reception) scoring. This year also saw the addition of Jake Wolfer and Jose Granados, as founding member Nate Honnes and second-year member Peter Flores departed the league. This year also saw the return of inaugural owner Bill Kuhl. That year, Mitch Sennewald's Lambo's Fields finished with a dominant 10-3 record and secured his first championship after defeating Israel Flores's It's Tank in the final.</p>
-            <p class="mt-4 text-gray-700"><strong>2016</strong><br>The 2016 season was a historic one, as it featured the inaugural TFFL trophy, which was designed and built by Taylor Wilson himself. This season, the league went away from the traditional two division structure and ensured that the top 6 teams made the playoffs and the league would use his format for several years after this. The championship of 2016 was a historic matchup known as the "Wilson Bowl," the first and only time a father and son have faced off in the TFFL final. Ron Wilson's team, Woodhead Be Out Of The Question, bounced back from a rough 2015 season to win his first title. He defeated his son, Taylor Wilson, in the championship, claiming the new trophy. The season was also notable for Jose Granados's team, Qui-Long Quinn, which went an astounding 12-1 in the regular season but finished fourth in the playoffs, a classic case of regular-season dominance not translating to a championship.</p>
-            <p class="mt-4 text-gray-700"><strong>2017</strong><br>In 2017, the league's draft tradition evolved once again with an upgrade from the sticker-based draft board to a giant projector screen. As fun as the draft was, the post-draft Mario Kart may have been even better. This season also saw a notable change in the ownership of Team Kuhl, as Kathy Kuhl formally joined Bill as a co-owner, after having assisted him with the team for a year or two prior. It was also the year Mitch Sennewald made history by becoming the TFFL's first two-time champion. His team, Bad Hombres, secured the title, etching his name into the record books. He was the first owner to win multiple championships, a feat that would not be replicated until Ron Wilson won his second title in 2019. The championship game was hard-fought, with the top three teams all finishing with an 8-5 record, showcasing the league's competitive balance.</p>
-            <p class="mt-4 text-gray-700"><strong>2018</strong><br>After a year with the projector, the TFFL draft returned to the trusted sticker-based draft board in 2018 (with a virtual draft board being operated behind the scenes for remote drafters). This year saw a new owner join, Steven Sennewald, while original owner Taryn Wilson teamed up with Richard Diaz on a single team. Another rule update added IDPs (Individual Defensive Players) to the roster format and introduced keepers, allowing owners to retain players from the previous season (at a price), adding a new layer of long-term strategy. Prior to the draft, The Commish designed and ordered custom TFFL shirts for the entire league (at their expense, he’s not wealthy). For former champions, an additional emblem was added to the front of the shirt to acknowledge their past success. Bill & Kathy Kuhl's Team Kuhl claimed their first title, finishing with a league-best 10-3 record. This championship marked the end of the league's time on ESPN. Taylor Wilson's The Zeke-a Virus also had a strong season, finishing 2nd with an impressive 11-2 record, though his loss in the final meant his championship record moved to 0-2.</p>
-            <p class="mt-4 text-gray-700"><strong>2019</strong><br>The 2019 season marked a new era with the league making a forward-thinking move to the Sleeper app. An upgraded TFFL trophy, dubbed The Golden Throne due to its toilet-shaped topper, was also created to replace the inaugural trophy. This year saw the departure of Taryn Wilson and Richard Diaz, who left the league to focus on their newborn, and new owner Zach Loya took over their team. In addition, this was also the last season that the live draft parties were a full in-person event, taking place as a backyard draft at the Sennewald House where owners used personal devices to draft with the results shown on a television. With the move to Sleeper and the additional league customization options it offered, the league also began to utilize a different system for tracking wins and losses. In addition to the traditional head to head matchup, owners also began battling to finish in the top 6 scorers for the week to earn an additional point in the win column (League Median). Ron Wilson's Ooops i did it again!!! went 18-8 on the way to his second championship. Mitch Sennewald's Nuk Hurricanes finished 2nd with a 15-11 record, falling just short of becoming the first three-time champion.</p>
-            <p class="mt-4 text-gray-700"><strong>2020</strong><br>After an experimental season where League Median wins counted towards the overall win-loss record, the league course-corrected a little to re-prioritize head to head wins. The first piece of this was to re-align the league into three divisions of four teams: The Defenders, The Contenders, and The Pretenders (leaning heavily on an Avengers theme at the height of the Infinity War Saga), with the top four teams from the previous season making up the top division and then the middle four and bottom four making up the rest. The division standings were based solely on head to head records with the League Median system only being utilized to create a new Wild Card system. This new Wild Card system prioritized the top three teams based on a combination of head to head record and performance against the League Median. This system allowed head to head records to remain the most prominent decider in who made the playoffs while the Wild Card system ensured that the best three remaining teams also made it (limiting the amount of influence that facing a tougher schedule and/or just having bad luck could impact your playoff chances). With the addition of divisions, each owner played each team in their division twice during the season and faced all but one of the remaining teams once. The 2020 season also marked a new kind of draft day tradition as it was the first to feature a live video chat, a necessary pivot due to the COVID-19 pandemic. The Commish did his best to put something special together for this draft despite the challenging times and prepared draft day care packages for every team in the league, including: league-branded stickers, koozies, hand sanitizer, and an ice-cold beer (that just needed refrigerating). This was also the year that the league moved to a division-based league format. Taylor Wilson's Glass Case of Emotion had a dominant championship season, finishing with a 21-5 record. Jose Granados' Papa Stan finished 3rd with a 17-9 record. This season highlighted Taylor's consistency, and he now holds the league's leading career win percentage.</p>
-            <p class="mt-4 text-gray-700"><strong>2021</strong><br>In 2021, the NFL expanded their regular season to 17 games. This additional game was a perfect addition to the league standings system that was established in the previous year. That additional game meant that each owner would face every team in their division twice while playing every other team in the league once (which perfectly satisfied the OCD of The Commish). The Pretenders division was the highlight of this season, with three teams finishing with a 9-5 record or better, including: Stephen Zamora's Eks Marks The Spot, Jake Wolfer's Dey Drinking, and Israel Flores’s Tank 5657. Despite their regular season dominance, none of those teams made it to the final. Bill & Kathy Kuhl secured their second championship, this time over Riley Kuhl, their nephew. They became the third team in the league to become a repeat champion!</p>
-            <p class="mt-4 text-gray-700"><strong>2022</strong><br>While the live draft parties had already become a thing of the past for the TFFL, the video chat draft lobbies became a necessity with The Commish moving to Washington over the offseason. While the idea of a live draft party hosted at the bluest house in all of the PNW was floated around, it never came to fruition. However, this was the first season in many years where Mitch was able to sit next to The Commish and steal players during the draft while in the same room. The 2022 season was the first time in several years where the championship game would guarantee a first time TFFL champion! After falling short in the championship a couple years prior, Jason Zamora secured his first title with a stellar performance from Henry Given Sunday, just edging out regular season champ Jake Wolfer’s Dey Drinking in the big game. Following another rough year, Steven Sennewald decided to ride off into the sunset, thus concluding his time in the TFFL for now.</p>
-            <p class="mt-4 text-gray-700"><strong>2023</strong><br>The 2023 season saw the return of a key competitor. After a four-year absence from the league, Taryn Wilson reclaimed the team that she once gave up to allow Steven Sennewald to join the league. This season also included another fun rule change, introducing the concept of Free Agent Acquisition Budgets (FAAB) to the waiver claim process. This brought a whole new level of chaos to waiver wire days, giving every team the ability to add anyone they wanted as long as they were the highest bidder. Ron Wilson won his third championship with Dewey DewHickeys, despite a rocky regular season where he needed the League Median wins to help him secure a playoff spot. He defeated Riley Kuhl's Ludgate's Squad in the final, a team that had the second best regular season record at 10-4. This championship solidified Ron as the all-time leader in TFFL championships.</p>
-            <p class="mt-4 text-gray-700"><strong>2024</strong><br>This season marked the formation of a new co-owner duo as Josh Sanchez officially joined forces with Taryn to form the team Amon the Run. Josh had begun to assist Taryn with her team in the previous season, but jumped fully on board in the summer leading up to their engagement. Also, TFFL finally gave Kickers the boot (get it?), which was probably long overdue. In a major turnaround, Zach Loya's We Stink went from finishing 11th the previous year to winning the championship, following a 10-4 regular season. This was the first strong showing from Zach since joining the league and one of the biggest worst to first stories the league has ever seen. As far as league records can prove, this was the first team in TFFL history to start the season with the first overall pick that ended in a championship. Taylor Wilson's WA Whatchamacallits also had a strong season, finishing 2nd with a 11-3 regular season record before the Commissioner's Curse bit him again.</p>
-            <p class="mt-4 text-gray-700"><strong>2025</strong><br>The 2025 TFFL season was defined by total dominance from The Pretenders division in the regular season, culminating in a dramatic postseason run that crowned Riley as league champion. Stephen ruled the regular season with a stellar 11–3 record and league-high points total, earning a first-round playoff bye alongside division winner Jose. However, the postseason turned into an absolute heart-stopper in the semifinals, where both matchups came down to the thinnest margins imaginable. Riley dethroned top-seeded Stephen by less than a single point, while Taryn & Josh pulled off an unbelievable 0.05-point razor-thin victory over Jose to stamp their ticket to the finals. After surviving that semifinal thriller, Riley rode the momentum into Week 17 to deliver a dominant final performance and secure the championship trophy, his first in league history.</p>
+            <h2 class="text-2xl font-bold mb-4 section-heading">League History (2013-Present)</h2>
+            <p class="text-slate-300">The TFFL has been a vibrant and evolving fantasy football league since its inception in 2013, with competitors spanning four different states (California, Oregon, Washington, and Colorado) and even two different continents for a short period of time (Bill &amp; Kathy Kuhl participating from Singapore), showcasing the league's incredible geographical reach. Starting with just eight teams, it expanded to 10 in 2014 and reached its current competitive format of 12 teams in 2015. Over the years, the league has continuously adapted its rules to stay fun and competitive, moving from a 2-QB format to a single QB, introducing PPR scoring, adding IDPs, and implementing keepers, with the most recent evolution being the removal of kickers in 2024. The move from ESPN to the Sleeper app in 2019 marked a new era, on brand with the league’s quest to stay ahead of the curve. The league's history is a rich tapestry of camaraderie, fierce rivalries, and unique traditions—from poster board drafts and party-sized burritos to contentious trades and historic father-son matchups—all defining a legacy built by its dedicated owners.</p>
+            <p class="mt-4 text-slate-300"><strong>2013</strong><br>The inaugural season of the TFFL began with just eight teams. The core of today's league was established then with five inaugural members who are still active: Stephen Zamora, Ron Wilson, Taylor Wilson, Riley Kuhl, and Bill Kuhl. Nate Honnes, Eric Talmich, and Kary Dodson also competed in this first season, with Eric and Kary only competing for that inaugural year. 6 of the 8 members all worked together at the North Santa Ana Home Depot! The very first draft was a foundational moment, with all eight owners gathered around a dining room table, using a poster board and Sharpies to write down their picks. The league's format was unique, allowing for 2 QBs on each roster. The camaraderie was fueled by a SuperMex party-sized wet carnitas burrito, which was finished by the end of the night. Stephen Zamora's Team Zbaggs won the first championship with an 8-5 record. Despite Stephen's championship, Ron Wilson's Somewhere Over Dwayne Bowe had the best regular season record at 11-2, but ultimately finished second in the playoffs.</p>
+            <p class="mt-4 text-slate-300"><strong>2014</strong><br>The league expanded to 10 teams in 2014 (two divisions of five teams) and upgraded its draft experience from a simple poster board to a more legit draft board with player stickers. This year saw the departure of inaugural members Eric Talmich and Kary Dodson, while new competitors Mitch Sennewald, Jason Zamora, Israel Flores, Peter Flores, and Richard Diaz joined the league. Inaugural owner Bill Kuhl also did not compete this season as his family settled overseas. With the expansion, the roster settings changed to one QB, much to the dismay of Stephen Zamora, who hasn't let that go since. This season saw Richard Diaz's Team Diaz win the championship with a 10-3 record, but it was not without controversy. Richard showed up late to the draft, and a friend drafted the core of his team before he even arrived, creating unrest in the league. The season was also plagued with chaos involving unfair trades where playoff teams loaded up on talent for very little return, similar to the frequent "Collusion!" storylines of the FX show "The League." Despite the chaos, Israel Flores's team, It's Tank, had a strong showing, finishing 3rd with an 8-5 record.</p>
+            <p class="mt-4 text-slate-300"><strong>2015</strong><br>The league expanded again in 2015, reaching its current competitive format of 12 teams (two divisions of six teams). In this year, Taryn Wilson was introduced to the league as the first solo female owner. Learning from the chaos of the previous season, the league created a much more strict system of rules for trades and introduced PPR (Points Per Reception) scoring. This year also saw the addition of Jake Wolfer and Jose Granados, as founding member Nate Honnes and second-year member Peter Flores departed the league. This year also saw the return of inaugural owner Bill Kuhl. That year, Mitch Sennewald's Lambo's Fields finished with a dominant 10-3 record and secured his first championship after defeating Israel Flores's It's Tank in the final.</p>
+            <p class="mt-4 text-slate-300"><strong>2016</strong><br>The 2016 season was a historic one, as it featured the inaugural TFFL trophy, which was designed and built by Taylor Wilson himself. This season, the league went away from the traditional two division structure and ensured that the top 6 teams made the playoffs and the league would use his format for several years after this. The championship of 2016 was a historic matchup known as the "Wilson Bowl," the first and only time a father and son have faced off in the TFFL final. Ron Wilson's team, Woodhead Be Out Of The Question, bounced back from a rough 2015 season to win his first title. He defeated his son, Taylor Wilson, in the championship, claiming the new trophy. The season was also notable for Jose Granados's team, Qui-Long Quinn, which went an astounding 12-1 in the regular season but finished fourth in the playoffs, a classic case of regular-season dominance not translating to a championship.</p>
+            <p class="mt-4 text-slate-300"><strong>2017</strong><br>In 2017, the league's draft tradition evolved once again with an upgrade from the sticker-based draft board to a giant projector screen. As fun as the draft was, the post-draft Mario Kart may have been even better. This season also saw a notable change in the ownership of Team Kuhl, as Kathy Kuhl formally joined Bill as a co-owner, after having assisted him with the team for a year or two prior. It was also the year Mitch Sennewald made history by becoming the TFFL's first two-time champion. His team, Bad Hombres, secured the title, etching his name into the record books. He was the first owner to win multiple championships, a feat that would not be replicated until Ron Wilson won his second title in 2019. The championship game was hard-fought, with the top three teams all finishing with an 8-5 record, showcasing the league's competitive balance.</p>
+            <p class="mt-4 text-slate-300"><strong>2018</strong><br>After a year with the projector, the TFFL draft returned to the trusted sticker-based draft board in 2018 (with a virtual draft board being operated behind the scenes for remote drafters). This year saw a new owner join, Steven Sennewald, while original owner Taryn Wilson teamed up with Richard Diaz on a single team. Another rule update added IDPs (Individual Defensive Players) to the roster format and introduced keepers, allowing owners to retain players from the previous season (at a price), adding a new layer of long-term strategy. Prior to the draft, The Commish designed and ordered custom TFFL shirts for the entire league (at their expense, he’s not wealthy). For former champions, an additional emblem was added to the front of the shirt to acknowledge their past success. Bill &amp; Kathy Kuhl's Team Kuhl claimed their first title, finishing with a league-best 10-3 record. This championship marked the end of the league's time on ESPN. Taylor Wilson's The Zeke-a Virus also had a strong season, finishing 2nd with an impressive 11-2 record, though his loss in the final meant his championship record moved to 0-2.</p>
+            <p class="mt-4 text-slate-300"><strong>2019</strong><br>The 2019 season marked a new era with the league making a forward-thinking move to the Sleeper app. An upgraded TFFL trophy, dubbed The Golden Throne due to its toilet-shaped topper, was also created to replace the inaugural trophy. This year saw the departure of Taryn Wilson and Richard Diaz, who left the league to focus on their newborn, and new owner Zach Loya took over their team. In addition, this was also the last season that the live draft parties were a full in-person event, taking place as a backyard draft at the Sennewald House where owners used personal devices to draft with the results shown on a television. With the move to Sleeper and the additional league customization options it offered, the league also began to utilize a different system for tracking wins and losses. In addition to the traditional head to head matchup, owners also began battling to finish in the top 6 scorers for the week to earn an additional point in the win column (League Median). Ron Wilson's Ooops i did it again!!! went 18-8 on the way to his second championship. Mitch Sennewald's Nuk Hurricanes finished 2nd with a 15-11 record, falling just short of becoming the first three-time champion.</p>
+            <p class="mt-4 text-slate-300"><strong>2020</strong><br>After an experimental season where League Median wins counted towards the overall win-loss record, the league course-corrected a little to re-prioritize head to head wins. The first piece of this was to re-align the league into three divisions of four teams: The Defenders, The Contenders, and The Pretenders (leaning heavily on an Avengers theme at the height of the Infinity War Saga), with the top four teams from the previous season making up the top division and then the middle four and bottom four making up the rest. The division standings were based solely on head to head records with the League Median system only being utilized to create a new Wild Card system. This new Wild Card system prioritized the top three teams based on a combination of head to head record and performance against the League Median. This system allowed head to head records to remain the most prominent decider in who made the playoffs while the Wild Card system ensured that the best three remaining teams also made it (limiting the amount of influence that facing a tougher schedule and/or just having bad luck could impact your playoff chances). With the addition of divisions, each owner played each team in their division twice during the season and faced all but one of the remaining teams once. The 2020 season also marked a new kind of draft day tradition as it was the first to feature a live video chat, a necessary pivot due to the COVID-19 pandemic. The Commish did his best to put something special together for this draft despite the challenging times and prepared draft day care packages for every team in the league, including: league-branded stickers, koozies, hand sanitizer, and an ice-cold beer (that just needed refrigerating). This was also the year that the league moved to a division-based league format. Taylor Wilson's Glass Case of Emotion had a dominant championship season, finishing with a 21-5 record. Jose Granados' Papa Stan finished 3rd with a 17-9 record. This season highlighted Taylor's consistency, and he now holds the league's leading career win percentage.</p>
+            <p class="mt-4 text-slate-300"><strong>2021</strong><br>In 2021, the NFL expanded their regular season to 17 games. This additional game was a perfect addition to the league standings system that was established in the previous year. That additional game meant that each owner would face every team in their division twice while playing every other team in the league once (which perfectly satisfied the OCD of The Commish). The Pretenders division was the highlight of this season, with three teams finishing with a 9-5 record or better, including: Stephen Zamora's Eks Marks The Spot, Jake Wolfer's Dey Drinking, and Israel Flores’s Tank 5657. Despite their regular season dominance, none of those teams made it to the final. Bill &amp; Kathy Kuhl secured their second championship, this time over Riley Kuhl, their nephew. They became the third team in the league to become a repeat champion!</p>
+            <p class="mt-4 text-slate-300"><strong>2022</strong><br>While the live draft parties had already become a thing of the past for the TFFL, the video chat draft lobbies became a necessity with The Commish moving to Washington over the offseason. While the idea of a live draft party hosted at the bluest house in all of the PNW was floated around, it never came to fruition. However, this was the first season in many years where Mitch was able to sit next to The Commish and steal players during the draft while in the same room. The 2022 season was the first time in several years where the championship game would guarantee a first time TFFL champion! After falling short in the championship a couple years prior, Jason Zamora secured his first title with a stellar performance from Henry Given Sunday, just edging out regular season champ Jake Wolfer’s Dey Drinking in the big game. Following another rough year, Steven Sennewald decided to ride off into the sunset, thus concluding his time in the TFFL for now.</p>
+            <p class="mt-4 text-slate-300"><strong>2023</strong><br>The 2023 season saw the return of a key competitor. After a four-year absence from the league, Taryn Wilson reclaimed the team that she once gave up to allow Steven Sennewald to join the league. This season also included another fun rule change, introducing the concept of Free Agent Acquisition Budgets (FAAB) to the waiver claim process. This brought a whole new level of chaos to waiver wire days, giving every team the ability to add anyone they wanted as long as they were the highest bidder. Ron Wilson won his third championship with Dewey DewHickeys, despite a rocky regular season where he needed the League Median wins to help him secure a playoff spot. He defeated Riley Kuhl's Ludgate's Squad in the final, a team that had the second best regular season record at 10-4. This championship solidified Ron as the all-time leader in TFFL championships.</p>
+            <p class="mt-4 text-slate-300"><strong>2024</strong><br>This season marked the formation of a new co-owner duo as Josh Sanchez officially joined forces with Taryn to form the team Amon the Run. Josh had begun to assist Taryn with her team in the previous season, but jumped fully on board in the summer leading up to their engagement. Also, TFFL finally gave Kickers the boot (get it?), which was probably long overdue. In a major turnaround, Zach Loya's We Stink went from finishing 11th the previous year to winning the championship, following a 10-4 regular season. This was the first strong showing from Zach since joining the league and one of the biggest worst to first stories the league has ever seen. As far as league records can prove, this was the first team in TFFL history to start the season with the first overall pick that ended in a championship. Taylor Wilson's WA Whatchamacallits also had a strong season, finishing 2nd with a 11-3 regular season record before the Commissioner's Curse bit him again.</p>
+            <p class="mt-4 text-slate-300"><strong>2025</strong><br>The 2025 TFFL season was defined by total dominance from The Pretenders division in the regular season, culminating in a dramatic postseason run that crowned Riley as league champion. Stephen ruled the regular season with a stellar 11–3 record and league-high points total, earning a first-round playoff bye alongside division winner Jose. However, the postseason turned into an absolute heart-stopper in the semifinals, where both matchups came down to the thinnest margins imaginable. Riley dethroned top-seeded Stephen by less than a single point, while Taryn &amp; Josh pulled off an unbelievable 0.05-point razor-thin victory over Jose to stamp their ticket to the finals. After surviving that semifinal thriller, Riley rode the momentum into Week 17 to deliver a dominant final performance and secure the championship trophy, his first in league history.</p>
         </section>
 
         <section id="champions" class="card">
-            <h2 class="text-2xl font-bold mb-4 border-b pb-2">Championship History</h2>
+            <h2 class="text-2xl font-bold mb-4 section-heading">Championship History</h2>
             <div class="table-container">
                 <table>
                     <thead>
@@ -293,10 +338,10 @@
                         <tr><td>2024</td><td>Zach Loya</td><td>We Stink</td></tr>
                         <tr><td>2023</td><td>Ron Wilson</td><td>Dewey DewHickeys</td></tr>
                         <tr><td>2022</td><td>Jason Zamora</td><td>Henry Given Sunday</td></tr>
-                        <tr><td>2021</td><td>Bill & Kathy Kuhl</td><td>Team Kuhl</td></tr>
+                        <tr><td>2021</td><td>Bill &amp; Kathy Kuhl</td><td>Team Kuhl</td></tr>
                         <tr><td>2020</td><td>Taylor Wilson</td><td>Glass Case of Emotion</td></tr>
                         <tr><td>2019</td><td>Ron Wilson</td><td>Ooops i did it again!!!</td></tr>
-                        <tr><td>2018</td><td>Bill & Kathy Kuhl</td><td>Team Kuhl</td></tr>
+                        <tr><td>2018</td><td>Bill &amp; Kathy Kuhl</td><td>Team Kuhl</td></tr>
                         <tr><td>2017</td><td>Mitch Sennewald</td><td>Bad Hombres</td></tr>
                         <tr><td>2016</td><td>Ron Wilson</td><td>Woodhead Be Out Of The Question</td></tr>
                         <tr><td>2015</td><td>Mitch Sennewald</td><td>Lambo's Fields</td></tr>
@@ -308,7 +353,7 @@
         </section>
 
         <section id="league-spotlight" class="card mt-8">
-            <h2 class="text-2xl font-bold mb-4 border-b pb-2">League Spotlight</h2>
+            <h2 class="text-2xl font-bold mb-4 section-heading">League Spotlight</h2>
             <div class="table-container">
                 <table>
                     <thead>
@@ -331,13 +376,13 @@
                         <tr><td>Riley Kuhl</td><td>13</td><td>143-127-0</td><td>88-86-0</td><td>55-41</td><td>0.530</td><td>0.506</td><td>0.573</td><td>1</td><td>1</td></tr>
                         <tr><td>Stephen Zamora</td><td>13</td><td>146-123-1</td><td>97-76-1</td><td>49-47</td><td>0.543</td><td>0.561</td><td>0.510</td><td>1</td><td>3</td></tr>
                         <tr><td>Mitch Sennewald</td><td>12</td><td>140-117-0</td><td>83-78-0</td><td>57-39</td><td>0.545</td><td>0.516</td><td>0.594</td><td>2</td><td>2</td></tr>
-                        <tr><td>Bill & Kathy Kuhl</td><td>12</td><td>119-137-1</td><td>78-82-1</td><td>41-55</td><td>0.465</td><td>0.488</td><td>0.427</td><td>2</td><td>--</td></tr>
+                        <tr><td>Bill &amp; Kathy Kuhl</td><td>12</td><td>119-137-1</td><td>78-82-1</td><td>41-55</td><td>0.465</td><td>0.488</td><td>0.427</td><td>2</td><td>--</td></tr>
                         <tr><td>Jake Wolfer</td><td>10</td><td>107-124-0</td><td>67-68-0</td><td>40-56</td><td>0.463</td><td>0.496</td><td>0.417</td><td>--</td><td>2</td></tr>
                         <tr><td>Jason Zamora</td><td>10</td><td>125-119-0</td><td>76-72-0</td><td>49-47</td><td>0.512</td><td>0.514</td><td>0.510</td><td>1</td><td>2</td></tr>
                         <tr><td>Israel Flores</td><td>12</td><td>115-142-0</td><td>76-85-0</td><td>39-57</td><td>0.447</td><td>0.472</td><td>0.406</td><td>--</td><td>1</td></tr>
                         <tr><td>Jose Granados</td><td>11</td><td>121-123-0</td><td>75-73-0</td><td>46-50</td><td>0.496</td><td>0.507</td><td>0.479</td><td>--</td><td>1</td></tr>
                         <tr><td>Zach Loya</td><td>7</td><td>83-109-0</td><td>42-54-0</td><td>41-55</td><td>0.432</td><td>0.438</td><td>0.427</td><td>1</td><td>1</td></tr>
-                        <tr><td>Taryn & Josh Sanchez</td><td>7</td><td>61-75-0</td><td>37-57-0</td><td>24-18</td><td>0.449</td><td>0.394</td><td>0.571</td><td>--</td><td>--</td></tr>
+                        <tr><td>Taryn &amp; Josh Sanchez</td><td>7</td><td>61-75-0</td><td>37-57-0</td><td>24-18</td><td>0.449</td><td>0.394</td><td>0.571</td><td>--</td><td>--</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -349,7 +394,21 @@
                 <img src="AllTimeH2HWins.png" alt="All-Time H2H Wins" class="w-full md:w-1/2 h-auto object-contain">
             </div>
         </section>
-
     </main>
+    <script>
+        const dropdown = document.getElementById('ownerDropdown');
+        const trigger = dropdown?.querySelector('.dropdown-trigger');
+        if (dropdown && trigger) {
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = dropdown.classList.toggle('open');
+                trigger.setAttribute('aria-expanded', String(isOpen));
+            });
+            document.addEventListener('click', () => {
+                dropdown.classList.remove('open');
+                trigger.setAttribute('aria-expanded', 'false');
+            });
+        }
+    </script>
 </body>
 </html>
