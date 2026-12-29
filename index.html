@@ -429,6 +429,11 @@
             .nav-ribbon a[href="https://venmo.com/wilsontaylor4"] {
                 display: none;
             }
+            .show-on-portrait {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
             .header {
                 padding: 1rem 0.75rem;
                 min-height: auto;
@@ -450,15 +455,18 @@
                 display: none;
             }
             .nav-ribbon {
-                justify-content: space-around;
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
                 padding: 0.45rem 0.35rem;
-                gap: 0.35rem;
+                gap: 0.3rem;
             }
             .nav-ribbon a {
-                flex-grow: 1;
                 text-align: center;
-                font-size: 0.75rem;
-                padding: 0.45rem 0.3rem;
+                font-size: 0.72rem;
+                padding: 0.48rem 0.2rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
             .dropdown {
                 display: none;
@@ -551,6 +559,7 @@
                 <a href="zach.html" role="menuitem">Zach Loya</a>
             </div>
         </div>
+        <a href="ownerprofiles.html" class="show-on-portrait">Owner Profiles</a>
         <a href="https://venmo.com/wilsontaylor4" target="_blank" rel="noopener noreferrer">Pay Dues</a>
     </nav>
 
