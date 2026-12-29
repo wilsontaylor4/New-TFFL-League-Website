@@ -174,16 +174,7 @@
 
         .dropdown:hover
 /* Cards & Section Titles */
-        .card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: 1rem;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-            padding: 1.5rem;
-            margin-bottom: 1.75rem;
-        }
-
-        h1, h2, h3 {
+h1, h2, h3 {
             font-family: 'Chakra Petch', sans-serif;
             font-weight: 700;
             letter-spacing: 0.02em;
@@ -294,19 +285,7 @@
         }
 
         /* Side-by-Side Lower Grid */
-        .flex-container {
-            display: flex;
-            gap: 1.25rem;
-            margin-top: 0.5rem;
-        }
-
-        .flex-container > section {
-            flex: 1;
-            min-width: 0;
-            margin-bottom: 0;
-        }
-
-        .table-container {
+.table-container {
             overflow-x: auto;
         }
 
@@ -350,14 +329,7 @@
         .no-wrap { white-space: nowrap; }
 
         @media screen and (max-width: 1080px) {
-            .flex-container {
-                flex-direction: column;
-                gap: 1.25rem;
-            }
-            .flex-container > section {
-                width: 100%;
-            }
-        }
+}
 
         @media screen and (max-width: 768px) {
 .desktop-label { display: none; }
@@ -402,10 +374,6 @@
             }
             .container {
                 padding: 0.85rem;
-            }
-            .card {
-                padding: 1rem;
-                margin-bottom: 1.15rem;
             }
 .header {
                 padding: 1rem 0.75rem;
@@ -482,6 +450,24 @@
         @media screen and (max-width: 768px) {
             .desktop-label { display: none; }
             .mobile-label { display: inline; }
+        }
+        .card {
+            background-color: var(--bg-surface, #111827);
+            border: 1px solid var(--border-hairline, rgba(148, 163, 184, 0.18));
+            border-radius: 1rem;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+        }
+        .flex-container {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+        .flex-container > section.card {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 0;
         }
 </style>
 </head>
