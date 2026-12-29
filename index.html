@@ -469,6 +469,21 @@ h1, h2, h3 {
             min-width: 0;
             margin-bottom: 0;
         }
+
+/* MOBILE_FLEX_STACK_START */
+@media screen and (max-width: 768px) {
+            .flex-container {
+                flex-direction: column;
+                gap: 1.15rem;
+                margin-top: 1.15rem;
+            }
+            .flex-container > section.card {
+                width: 100%;
+                flex: none;
+                margin-bottom: 0;
+            }
+        }
+/* MOBILE_FLEX_STACK_END */
 </style>
 </head>
 <body>
